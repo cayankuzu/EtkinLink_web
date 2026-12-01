@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      Only this site's own files, the Supabase API and https posters. Nothing
+      inline: the page is filled with textContent from src/event/preview.ts.
+      In `npm run dev` Vite injects CSS inline, so the page shows unstyled
+      there; the built site loads it as a file.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https:; font-src 'self'; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/png" href="../assets/brand/app-icon.png" />
+    <title>Etkinlik · EtkinLink</title>
+  </head>
+  <body class="auth-body">
+    <div data-site-header></div>
+    <main id="main-content" class="event-preview">
+      <article class="event-card" aria-labelledby="event-title">
+        <img class="event-poster" data-event-poster alt="" hidden />
+        <div class="event-body">
+          <p class="eyebrow" data-event-category hidden></p>
+          <h1 id="event-title" data-event-title>Etkinlik yükleniyor…</h1>
+          <p
+            class="event-status"
+            data-event-status
+            role="status"
+            aria-live="polite"
+          >
+            Etkinlik bilgisi alınıyor, lütfen bekle.
+          </p>
+          <dl class="event-facts" data-event-facts hidden>
+            <div>
+              <dt>Tarih</dt>
+              <dd data-event-date></dd>
+            </div>
+            <div data-event-place-row hidden>
+              <dt>Yer</dt>
+              <dd data-event-place></dd>
+            </div>
+            <div data-event-attendees-row hidden>
+              <dt>EtkinLink’te</dt>
+              <dd data-event-attendees></dd>
+            </div>
+          </dl>
+          <p data-event-source-row hidden>
+            <a
+              class="button button-secondary"
+              data-event-source
+              rel="noopener noreferrer"
+              target="_blank"
+              >Etkinlik.io’da görüntüle</a
+            >
+          </p>
+        </div>
+      </article>
+
+      <section class="event-cta" aria-labelledby="event-cta-title">
+        <h2 id="event-cta-title">
+          Katılmak için EtkinLink’i indir ve hesap oluştur
+        </h2>
+        <p>
+          Etkinliğe katılmak, etkinlik odasında diğer katılımcılarla sohbet
+          etmek ve mesaj göndermek için EtkinLink hesabı gerekir. Bu sayfayı
+          görmek için hesap gerekmez.
+        </p>
+        <p class="event-cta-note">
+          EtkinLink şu anda kapalı test aşamasında. Uygulama mağazalarda
+          yayımlandığında indirme bağlantıları burada olacak.
+        </p>
+        <div class="button-row">
+          <a class="button" href="../index.html">EtkinLink’i tanı</a>
+          <a class="button button-secondary" href="../support.html"
+            >Destek al</a
+          >
+        </div>
+      </section>
+    </main>
+    <div data-site-footer></div>
+    <script type="module" src="/src/main.ts"></script>
+    <script type="module" src="/src/event/preview.ts"></script>
+  </body>
+</html>

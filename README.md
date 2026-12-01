@@ -15,6 +15,7 @@ EtkinLink mobil uygulamasının minimal ürün sitesi, yasal/şeffaflık merkezi
 - Sürümlü yasal metinler: `legal/<belge>-<tarih>.html` (aşağıya bakın)
 - Navigasyonda gösterilmeyen `/auth/confirm.html`
 - Navigasyonda gösterilmeyen `/auth/reset-password.html`
+- Navigasyonda gösterilmeyen paylaşılan etkinlik önizlemesi `/e/?id=<etkinlik-uuid>` (aşağıya bakın)
 - Özel 404 sayfası
 
 Sitede şu an ürün ekran görüntüsü yoktur: 1.0.18 prototipinin ve Figma tasarımının görselleri kaldırıldı, “Nasıl çalışır?” bölümü yalnız metindir. 1.0.19’un gerçek ekran görüntüleri hazır olduğunda eklenir. Marka görselleri (bilet + konuşma balonu) mobil uygulamanın `mobile/src/assets/images/etkinlink-*.png` varlıklarından küçültülmüştür; fontlar mobil uygulamanın takip edilen varlıklarından alınmıştır. Placeholder veya uydurma profil/etkinlik verisi üretilmez.
@@ -48,6 +49,15 @@ Uygulama Kullanım Koşulları, Gizlilik Politikası ve KVKK metnini sürüm kim
 Destek sayfası herhangi bir sunucuda form verisi saklamaz. Doğrulanan form alanları cihazdaki varsayılan e-posta uygulamasında `memodee333@gmail.com` adresli bir taslağa dönüştürülür; mesaj ancak kullanıcı e-posta uygulamasında **Gönder** düğmesine bastığında iletilir.
 
 Şifre yenileme formu tek parola alanı kullanır; tekrar alanı yoktur. Parola 10–72 karakter olmalı, büyük/küçük harf ve rakam içermelidir. Göz düğmesi görünürlüğü değiştirir.
+
+## Paylaşılan etkinlik önizlemesi
+
+Uygulamadan paylaşılan bir etkinlik bağlantısı `e/?id=<uuid>` sayfasını açar. Sayfa etkinliği Supabase'deki `get_public_event_preview(p_event_id uuid)` RPC'si ile **publishable** anahtarla okur (EtkinLink deposu, `supabase/migrations/20261201100000_public_event_preview.sql`). RPC yalnız katalog alanlarını döndürür (başlık, tarih, mekân, ilçe, şehir, afiş, kategoriler, katılımcı sayısı, yalnız etkinlik.io ise kaynak bağlantısı); kullanıcı verisi döndürmez. İptal edilen, 30 günden önce bitmiş veya bilinmeyen etkinlik için sayfa "Etkinlik bulunamadı" der.
+
+- Sayfa `noindex` ve kendi CSP'sini taşır; API'den gelen her değer `textContent` ile yazılır, afiş yalnız https adresinden yüklenir.
+- Katılmak ve mesaj göndermek için EtkinLink hesabı gerekir; herkese açık mağaza sürümü olana kadar sayfa indirme bağlantısı vermez.
+- **Yayın sırası:** önce migration production'a uygulanır, sonra bu sayfa yayımlanır, en son uygulamadaki `PUBLIC_EVENT_PREVIEW_ENABLED` açılır. RPC yokken sayfa "yüklenemedi" der.
+- `npm run dev` CSS'i satır içi eklediği için bu sayfa geliştirme sunucusunda biçimsiz görünür (CSP `style-src 'self'`); derlenmiş sitede biçimlidir.
 
 ## Yerel geliştirme
 

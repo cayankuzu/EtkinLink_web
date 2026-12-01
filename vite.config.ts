@@ -91,6 +91,7 @@ export default defineConfig({
         confirm: page("auth/confirm.html"),
         resetPassword: page("auth/reset-password.html"),
         support: page("support.html"),
+        eventPreview: page("e/index.html"),
         notFound: page("404.html"),
       },
     },
